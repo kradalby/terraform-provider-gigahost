@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
-	github.com/kradalby/gigahost-go v0.0.0-20261005121144-c7d842786114
+	github.com/kradalby/gigahost-go v0.0.0-20261013122746-c608803c8546
 )
 
 require (
