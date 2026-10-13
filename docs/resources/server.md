@@ -53,7 +53,7 @@ resource "gigahost_server_rdns" "web" {
 ### Optional
 
 - `backups` (Boolean) Enable backups for the server.
-- `hostname` (String) Hostname for the new server.
+- `hostname` (String) Hostname for the new server. When unset, an in-place reinstall reuses the server's name, which is its deploy hostname unless renamed.
 - `iso` (String) Uploaded ISO to boot, by name (list with `gigahost deploy isos`). Exactly one of `os`, `iso`, or `rescue`.
 - `os` (String) Operating system slug, e.g. `debian-12` (list with `gigahost deploy os`; codenames like `bookworm` also resolve). Exactly one of `os`, `iso`, or `rescue`. Changing this between two OS slugs **reinstalls the server in place**: the ID and IP are kept, **the disk is wiped** and `ssh_keys` are authorized again. Transitions involving `iso` or `rescue` replace the server.
 - `platform` (String) Platform: `cloud` (default). `metal` exists in the catalog but is not yet deployable through this resource.

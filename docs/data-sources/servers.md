@@ -37,7 +37,7 @@ Read-Only:
 - `created_at` (Number) When the server was created (Unix seconds).
 - `hostname` (String) Hostname configured on the server.
 - `id` (String) Unique identifier.
-- `label` (String) User-assigned label.
+- `label` (String) Gigahost-assigned label (`srvN.gigahost.no`); `gigahost_server_name` does not change it.
 - `location` (String) Datacentre location reported by the API.
 - `primary_ip` (String) Primary IPv4 address.
 - `ram` (Number) Memory in GB.

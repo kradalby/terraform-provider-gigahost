@@ -3,12 +3,12 @@
 page_title: "gigahost_server_name Resource - Gigahost"
 subcategory: ""
 description: |-
-  Sets the descriptive label on an existing server. Destroying this resource resets the label to the server's auto-generated hostname.
+  Sets the control-panel name of an existing server. It does not change the hostname inside the operating system. Destroying this resource resets the name to the Gigahost-assigned label (srvN.gigahost.no), because the API rejects an empty name.
 ---
 
 # gigahost_server_name (Resource)
 
-Sets the descriptive label on an existing server. Destroying this resource resets the label to the server's auto-generated hostname.
+Sets the control-panel name of an existing server. It does not change the hostname inside the operating system. Destroying this resource resets the name to the Gigahost-assigned label (`srvN.gigahost.no`), because the API rejects an empty name.
 
 ## Example Usage
 
@@ -33,7 +33,7 @@ resource "gigahost_server_name" "example" {
 
 ### Required
 
-- `name` (String) Descriptive name / label for the server.
+- `name` (String) Control-panel name for the server.
 - `server_id` (String) ID of the server.
 
 ### Read-Only
