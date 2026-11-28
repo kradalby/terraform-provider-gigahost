@@ -40,11 +40,12 @@
           pname = "terraform-provider-gigahost";
           version = "0.0.1";
           vendorHash = null;
-          goPkg = pkgs.go_latest;
+          # go.dev's newest Go; nixpkgs lags it.
+          goSource = inputs.go;
         };
 
         deps = with pkgs; [
-          go_latest
+          (kn.goDevTools common).go
           git
           goreleaser
           opentofu
@@ -127,7 +128,7 @@
 
         devShells.default = pkgs.mkShell {
           buildInputs = deps;
-          # Match the apps: a go.mod ahead of nixpkgs' Go must be a clear
+          # Match the apps: a go.mod ahead of the pinned Go must be a clear
           # error, not a silent download outside the store.
           shellHook = ''
             export GOTOOLCHAIN=local
