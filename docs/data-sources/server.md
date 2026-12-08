@@ -46,7 +46,7 @@ output "first_ip_id" {
 - `label` (String) Gigahost-assigned label (`srvN.gigahost.no`); `gigahost_server_name` does not change it.
 - `location` (String) Datacentre location reported by the API.
 - `primary_ip` (String) Primary IPv4 address.
-- `ram` (Number) Memory in GB.
+- `ram` (Number) Memory in GB; small products report fractions such as 0.25.
 - `status` (String) Power and provisioning state: `running`, `off`, `installing` or `rescue`.
 - `type` (String) Server type reported by the API.
 - `vps_type` (String) Virtualisation type reported by the API.

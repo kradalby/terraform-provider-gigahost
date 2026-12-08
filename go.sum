@@ -97,10 +97,10 @@ github.com/knadh/koanf/providers/file v1.2.1 h1:bEWbtQwYrA+W2DtdBrQWyXqJaJSG3KrP
 github.com/knadh/koanf/providers/file v1.2.1/go.mod h1:bp1PM5f83Q+TOUu10J/0ApLBd9uIzg+n9UgthfY+nRA=
 github.com/knadh/koanf/v2 v2.4.1 h1:MK2JDkLy4UGzEUkW1CCCKQftd9+M+NX8hAZ2axbf/jo=
 github.com/knadh/koanf/v2 v2.4.1/go.mod h1:gRb40VRAbd4iJMYYD5IxZ6hfuopFcXBpc9bbQpZwo28=
-github.com/kradalby/gigahost-go v0.0.0-20261201172851-cbdfbf23e58e h1:AYhP5cPNKmGo9zG4NEiSXe/5xlCw2/TBqzaWhw0zUZs=
-github.com/kradalby/gigahost-go v0.0.0-20261201172851-cbdfbf23e58e/go.mod h1:ufacjOKdP9dw/bt0TF3xvP09uJySN60G288H1EyrGxs=
-github.com/kradalby/gigahost-go/client v0.0.0-20261014193815-527bb0ec582f h1:BYh3Vp3i37OxdXSwrrxzlX/ONF/+Rp3zLJIrDoCEpfs=
-github.com/kradalby/gigahost-go/client v0.0.0-20261014193815-527bb0ec582f/go.mod h1:sZmT6pTI0BarSbOc1CvUxwpxLl5SSIXhitioezuVmD0=
+github.com/kradalby/gigahost-go v0.0.0-20261208141201-ff21fa123289 h1:N/mEj1y2sAG4FIBdYtoXPv6d1o0g7+2NsVmEtuLbEnU=
+github.com/kradalby/gigahost-go v0.0.0-20261208141201-ff21fa123289/go.mod h1:lpPOJSiqkNe0IKooE9ZoAg+WL87BKGsW1Hat5UIyMhA=
+github.com/kradalby/gigahost-go/client v0.0.0-20261208094519-00c17ce4abbb h1:2YjMyOHN72cb9I0zekdWVilQEnN7z04WOc/gL7gxsD4=
+github.com/kradalby/gigahost-go/client v0.0.0-20261208094519-00c17ce4abbb/go.mod h1:56CFh0/lM188ck80zpvL5ypb3oY76M4rOtnnS6xpJo8=
 github.com/mattn/go-colorable v0.1.9/go.mod h1:u6P/XSegPjTcexA+o6vUJrdnUu04hMope9wVRipJSqc=
 github.com/mattn/go-colorable v0.1.12/go.mod h1:u5H1YNBxpqRaxsYJYSkiCWKzEfiAb1Gb520KVy5xxl4=
 github.com/mattn/go-colorable v0.1.16 h1:+2YjeAe7xP1OQbZW1jERPWWCDLlNqFNCvjiqGiAt84A=
