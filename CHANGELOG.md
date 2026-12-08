@@ -32,5 +32,9 @@ Initial release. Works with OpenTofu and Terraform (plugin protocol 6).
 ### Known limitations
 
 - `gigahost_server` deploys `cloud` servers only; `metal` is not deployable.
+- `gigahost_server_snapshot` creation fails: the API drops pending snapshots
+  without a reason (upstream B26).
+- Changing `os` on an existing `gigahost_server` times out: the API never
+  finishes the reinstall (upstream B27).
 - Some API behavior is worked around, or blocks a feature. See
   [upstream issues](https://github.com/kradalby/gigahost-go/blob/main/docs/upstream-issues.md).
