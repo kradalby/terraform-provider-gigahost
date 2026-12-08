@@ -42,4 +42,4 @@ the release that both registries ingest.
 
 ## License
 
-BSD-3-Clause. See [LICENSE](./LICENSE).
+EUPL-1.2. See [LICENSE](LICENSE).
