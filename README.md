@@ -28,7 +28,21 @@ $ nix run .#docs                    # regenerate docs/ against the pin
 $ go work init . ../gigahost-go     # ...or against a local checkout
 ```
 
+## Issues and contributions
+
+Open issues and pull requests in
+[kradalby/gigahost-go](https://github.com/kradalby/gigahost-go/issues).
+
 ## Releasing
+
+One-time setup, done once per signing key:
+
+- Actions secrets `GPG_PRIVATE_KEY` and `PASSPHRASE` hold the release key.
+- The public key is added to the
+  [Terraform Registry](https://registry.terraform.io/settings/gpg-keys) and to
+  the [OpenTofu Registry](https://github.com/opentofu/registry/issues/new/choose).
+
+Per release:
 
 ```console
 $ $EDITOR CHANGELOG.md              # add a "## X.Y.Z" section, commit
