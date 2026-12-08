@@ -1,6 +1,0 @@
-# Development, and so issues, live in gigahost-go.
-blank_issues_enabled: false
-contact_links:
-  - name: Report a bug or request a feature
-    url: https://github.com/kradalby/gigahost-go/issues/new/choose
-    about: The provider is developed in kradalby/gigahost-go. Open issues there.
