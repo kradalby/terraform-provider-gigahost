@@ -44,6 +44,10 @@ One-time setup, done once per signing key:
 
 Per release:
 
+Run the acceptance tests in gigahost-go first, with a live token. They bill
+real resources, so CI never runs them. See
+[gigahost-go: Releasing](https://github.com/kradalby/gigahost-go#releasing).
+
 ```console
 $ $EDITOR CHANGELOG.md              # add a "## X.Y.Z" section, commit
 $ nix run .#bump -- vX.Y.Z          # pins gigahost-go main by commit
