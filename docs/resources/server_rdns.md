@@ -3,12 +3,12 @@
 page_title: "gigahost_server_rdns Resource - Gigahost"
 subcategory: ""
 description: |-
-  Sets the reverse DNS (rDNS) entry for a server IPv4 address or delegates rDNS for an IPv6 subnet. Provide exactly one of ip_id or subnet_id.
+  Sets the reverse DNS (rDNS) entry for a server IPv4 or IPv6 address or delegates rDNS for an IPv6 subnet. Provide exactly one of ip_id or subnet_id.
 ---
 
 # gigahost_server_rdns (Resource)
 
-Sets the reverse DNS (rDNS) entry for a server IPv4 address or delegates rDNS for an IPv6 subnet. Provide exactly one of `ip_id` or `subnet_id`.
+Sets the reverse DNS (rDNS) entry for a server IPv4 or IPv6 address or delegates rDNS for an IPv6 subnet. Provide exactly one of `ip_id` or `subnet_id`.
 
 ## Example Usage
 
@@ -37,12 +37,13 @@ resource "gigahost_server_rdns" "example" {
 
 ### Optional
 
-- `ip_id` (String) IPv4 address ID (set this or `subnet_id`).
+- `ip_id` (String) Address ID (set this or `subnet_id`). Pick its IPv4 or IPv6 address with `version`.
 - `subnet_id` (String) IPv6 subnet ID (set this or `ip_id`).
+- `version` (String) Which address of `ip_id` to set: `ipv4` (default) or `ipv6`. An IPv4 address and its IPv6 sibling share one `ip_id`.
 
 ### Read-Only
 
-- `id` (String) Composite identifier `<server_id>/<ip_id or subnet_id>`.
+- `id` (String) Composite identifier `<server_id>/<ip_id or subnet_id>`, with `/ipv6` appended for the IPv6 address of an `ip_id`.
 
 ## Import
 
@@ -55,8 +56,11 @@ The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/c
 #   gigahost servers list
 #   gigahost servers ips SERVER_ID
 # The import ID is SERVER_ID/IP_ID for IPv4 rDNS,
+# SERVER_ID/IP_ID/ipv6 for the IPv6 address of that IP ID,
 # or SERVER_ID/SUBNET_ID for IPv6 delegation.
 terraform import gigahost_server_rdns.example SERVER_ID/IP_ID
+# ...or for the IPv6 address:
+terraform import gigahost_server_rdns.example SERVER_ID/IP_ID/ipv6
 # ...or for IPv6 delegation:
 terraform import gigahost_server_rdns.example SERVER_ID/SUBNET_ID
 ```

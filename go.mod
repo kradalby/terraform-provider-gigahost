@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
-	github.com/kradalby/gigahost-go v0.0.0-20261208141201-ff21fa123289
+	github.com/kradalby/gigahost-go v0.0.0-20261222221254-2c3f71bda9c9
 )
 
 require (
@@ -21,7 +21,7 @@ require (
 	github.com/hashicorp/terraform-svchost v0.2.1 // indirect
 	github.com/hashicorp/yamux v0.1.2 // indirect
 	github.com/jhump/protoreflect v1.19.0 // indirect
-	github.com/kradalby/gigahost-go/client v0.0.0-20261208094519-00c17ce4abbb // indirect
+	github.com/kradalby/gigahost-go/client v0.0.0-20261222220910-edf175d95fb1 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/mitchellh/go-testing-interface v1.14.1 // indirect
