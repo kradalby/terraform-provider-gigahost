@@ -5,6 +5,13 @@ here. The format follows [Keep a Changelog](https://keepachangelog.com/), and
 the provider aims to follow semantic versioning. While the version is 0.x, a
 minor release may break configuration; its entry says how to upgrade.
 
+## 0.0.2
+
+### Changes
+
+- `gigahost_server_rdns` sets the PTR of the IPv6 address of an `ip_id`. Set `version = "ipv6"`; leaving it out keeps `ipv4`, and existing resources show no change. Import it with `SERVER_ID/IP_ID/ipv6`. [#35](https://github.com/kradalby/gigahost-go/pull/35)
+- `ips[].reverse` on `gigahost_server` and the `gigahost_server` data source shows the PTR of IPv6 entries. Before, it was empty for them. [#35](https://github.com/kradalby/gigahost-go/pull/35)
+
 ## 0.0.1
 
 Initial release. Works with OpenTofu and Terraform (plugin protocol 6).
