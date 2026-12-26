@@ -4,10 +4,6 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml': []
-    '.github/workflows/provider.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'mic92/hestia@v3.1.0'
-        - 'nixos/nix-installer-action@v1.1.0'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
         - 'crazy-max/ghaction-import-gpg@v7.0.0'
