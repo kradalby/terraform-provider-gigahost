@@ -31,17 +31,20 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
 
-        # The Go build/test checks are intentionally NOT exposed: they need a
-        # vendorHash, which every bump would change. CI runs them outside the
-        # sandbox instead. Only the pure formatting check is wired up.
         common = {
           inherit pkgs;
           root = ./.;
           pname = "terraform-provider-gigahost";
           version = "0.0.1";
-          vendorHash = null;
+          # `nix run .#bump` updates it.
+          vendorHash = (builtins.fromJSON (builtins.readFile ./flakehashes.json)).vendor.sri;
           # go.dev's newest Go; nixpkgs lags it.
           goSource = inputs.go;
+          extraSrc = [
+            ./docs
+            ./examples
+            ./templates
+          ];
         };
 
         deps = with pkgs; [
@@ -50,6 +53,7 @@
           goreleaser
           opentofu
           terraform-plugin-docs
+          jq
         ];
 
         mkApp =
@@ -124,6 +128,22 @@
 
         checks = {
           formatting = kn.goFormat common;
+          # The bump that pins a gigahost-go this shim does not fit fails here,
+          # and not at the release.
+          gotest = kn.goTest (common // { testFlags = [ "-vet=all" ]; });
+          docs = kn.goGenerate (
+            common
+            // {
+              name = "terraform-provider-gigahost-docs";
+              nativeCheckInputs = [
+                pkgs.opentofu
+                pkgs.terraform-plugin-docs
+              ];
+              # The registry shows the examples as Example Usage.
+              preGen = "tofu fmt -check -recursive examples";
+              generateCommand = gendocs;
+            }
+          );
         };
 
         devShells.default = pkgs.mkShell {
@@ -180,9 +200,9 @@
             grep -qx "## ''${version#v}" CHANGELOG.md || {
               echo "CHANGELOG.md has no '## ''${version#v}' section" >&2; exit 1; }
 
-            # go.mod and docs/ are rewritten below; restore them if anything
+            # go.mod, the hash and docs/ are rewritten below; restore them if anything
             # after this fails.
-            trap 'git checkout -- go.mod go.sum docs 2>/dev/null; git clean -fdq docs 2>/dev/null || true' ERR
+            trap 'git checkout -- go.mod go.sum flakehashes.json docs 2>/dev/null; git clean -fdq docs 2>/dev/null || true' ERR
 
             # A local go.work would document the checkout next door, not the pin.
             export GOWORK=off
@@ -203,11 +223,19 @@
               exit 1; }
             sha="''${pinned##*-}"
 
+            # The same directory nix vendors, so the same hash.
+            vendor="$(mktemp -d)"
+            go mod vendor -o "$vendor/vendor"
+            jq --arg sri "$(nix --extra-experimental-features nix-command hash path "$vendor/vendor")" \
+              '.vendor.sri = $sri' flakehashes.json > "$vendor/hashes"
+            cp "$vendor/hashes" flakehashes.json
+            rm -r "$vendor"
+
             ${gendocs}
 
             # Explicit, so a stray file in the working tree cannot ride
             # along into a signed public release.
-            git add go.mod go.sum docs
+            git add go.mod go.sum flakehashes.json docs
             git commit -m "release $version: gigahost-go $sha"
             git tag "$version"
 
