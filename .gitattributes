@@ -3,3 +3,4 @@
 .tack/pins.lock.json linguist-generated
 flake.lock linguist-generated
 go.sum linguist-generated
+flakehashes.json linguist-generated
