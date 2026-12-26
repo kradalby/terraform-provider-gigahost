@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
@@ -34,14 +34,14 @@ jobs:
             || { echo "::error::tag ${GITHUB_REF_NAME} is not on main"; exit 1; }
 
       - name: Install Nix
-        uses: NixOS/nix-installer-action@525a109640dd0e2661aece85cabc342927c86c4e # v1.1.0
+        uses: NixOS/nix-installer-action@v1.1.0
 
       - name: Setup Nix cache (hestia)
-        uses: Mic92/hestia@dfed9ced335d28978ba74e513939a10db1f71025 # v3.1.0
+        uses: Mic92/hestia@v3.1.0
 
       - name: Import GPG key
         id: gpg
-        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+        uses: crazy-max/ghaction-import-gpg@v7.0.0
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.PASSPHRASE }}
