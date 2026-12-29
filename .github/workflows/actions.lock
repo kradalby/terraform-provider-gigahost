@@ -8,7 +8,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'crazy-max/ghaction-import-gpg@v7.0.0'
         - 'mic92/hestia@v3.1.0'
-        - 'nixos/nix-installer-action@v1.1.0'
+        - 'nixos/nix-installer-action@v1.1.1'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -25,8 +25,8 @@ dependencies:
         commit: 'sha1-dfed9ced335d28978ba74e513939a10db1f71025'
         owner_id: 96200
         repo_id: 1255744972
-    'nixos/nix-installer-action@v1.1.0':
-        ref: 'v1.1.0'
-        commit: 'sha1-525a109640dd0e2661aece85cabc342927c86c4e'
+    'nixos/nix-installer-action@v1.1.1':
+        ref: 'v1.1.1'
+        commit: 'sha1-a327cb1833c3e1477682d112e58a40b219d22b78'
         owner_id: 487568
         repo_id: 1140751168
