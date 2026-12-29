@@ -34,7 +34,7 @@ jobs:
             || { echo "::error::tag ${GITHUB_REF_NAME} is not on main"; exit 1; }
 
       - name: Install Nix
-        uses: NixOS/nix-installer-action@v1.1.0
+        uses: NixOS/nix-installer-action@v1.1.1
 
       - name: Setup Nix cache (hestia)
         uses: Mic92/hestia@v3.1.0
